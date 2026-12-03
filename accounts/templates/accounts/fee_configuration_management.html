@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fee Configuration - MUSSD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        h1, h2 {
+            color: #142b4a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #142b4a;
+            color: white;
+        }
+
+        .button {
+            background: #176b52;
+            color: white;
+            padding: 9px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .configured {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #b7791f;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Fee Configuration</h1>
+
+    <p>Manage participation fees and payment details for PT programmes.</p>
+
+    <div class="section">
+
+        <h2>PT Programme Fee Details</h2>
+
+        <table>
+
+            <tr>
+                <th>Programme</th>
+                <th>Programme Code</th>
+                <th>Configuration Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for programme in programmes %}
+
+            <tr>
+
+                <td>{{ programme.programme_name }}</td>
+
+                <td>{{ programme.programme_code }}</td>
+
+                <td>
+                    {% if programme.id in configured_programmes %}
+                        <span class="configured">Configured</span>
+                    {% else %}
+                        <span class="pending">Not Configured</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a class="button"
+                       href="{% url 'edit_fee_configuration' programme.id %}">
+
+                        {% if programme.id in configured_programmes %}
+                            Edit Fees
+                        {% else %}
+                            Configure Fees
+                        {% endif %}
+
+                    </a>
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4">No PT programmes available.</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

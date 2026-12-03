@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Technical Protocol - {{ programme.programme_name }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #334155;
+        }
+
+        .protocol-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+        }
+
+        .protocol-header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .protocol-header h1 {
+            color: #174a75;
+            margin-bottom: 10px;
+        }
+
+        .protocol-header p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .protocol-section {
+            margin-bottom: 28px;
+        }
+
+        .protocol-section h2 {
+            color: #174a75;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .protocol-content {
+            line-height: 1.8;
+            white-space: pre-wrap;
+            color: #475569;
+        }
+
+        .no-protocol {
+            background: #fff8e6;
+            padding: 18px;
+            border-radius: 8px;
+            color: #8a6500;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 20px;
+            background: #174a75;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-button:hover {
+            background: #103653;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .protocol-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .back-button {
+                display: none;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="protocol-container">
+
+        <div class="protocol-header">
+
+            <h1>Technical Protocol</h1>
+
+            <p>
+                <strong>PT Programme:</strong>
+                {{ programme.programme_name }}
+            </p>
+
+            <p>
+                Please read the following technical instructions
+                carefully before performing the measurements.
+            </p>
+
+        </div>
+
+
+        {% for section in technical_protocol_sections %}
+
+            <div class="protocol-section">
+
+                <h2>{{ section.heading }}</h2>
+
+                <div class="protocol-content">{{ section.content }}</div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-protocol">
+                No technical protocol information is currently available.
+                Please contact MUSSD for further information.
+            </div>
+
+        {% endfor %}
+
+
+        <a href="{% url 'programme_details' programme.id %}"
+           class="back-button">
+            ← Back to Programme Details
+        </a>
+
+        <button onclick="window.print()"
+                class="back-button"
+                style="border: none; cursor: pointer;">
+            Print Technical Protocol
+        </button>
+
+    </div>
+
+</body>
+</html>

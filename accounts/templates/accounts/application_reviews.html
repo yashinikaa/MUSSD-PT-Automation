@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Application Reviews - MUSSD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #172b4d;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #172b4d;
+            text-decoration: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #172b4d;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f5f7fa;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .approved {
+            color: #198754;
+        }
+
+        .rejected {
+            color: #dc3545;
+        }
+
+        .pending {
+            color: #d97706;
+        }
+
+        .action-form {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .approve {
+            background-color: #198754;
+        }
+
+        .reject {
+            background-color: #dc3545;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .reviewer {
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'mussd_admin_dashboard' %}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h1>Application Reviews</h1>
+
+    <p>Review and manage laboratory applications for proficiency testing.</p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Laboratory</th>
+                <th>PT Programme</th>
+                <th>Contact Person</th>
+                <th>Registration Date</th>
+                <th>Signed Application</th>
+                <th>Status</th>
+                <th>Reviewed By</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for application in applications %}
+
+            <tr>
+
+                <td>
+                    {{ application.laboratory_name|default:"Not specified" }}
+                </td>
+
+                <td>
+                    {{ application.programme.programme_name }}
+                </td>
+
+                <td>
+                    {{ application.contact_person_name|default:"Not specified" }}
+                </td>
+
+                <td>
+                    {{ application.registration_date|date:"d M Y" }}
+                </td>
+
+                <td>
+                    {% if application.signed_application %}
+                        <a href="{{ application.signed_application.url }}" target="_blank">
+                            View Application
+                        </a>
+                    {% else %}
+                        Not uploaded
+                    {% endif %}
+                </td>
+
+                <td class="status">
+
+                    {% if application.status == "approved" %}
+                        <span class="approved">Approved</span>
+
+                    {% elif application.status == "rejected" %}
+                        <span class="rejected">Rejected</span>
+
+                    {% else %}
+                        <span class="pending">{{ application.get_status_display }}</span>
+
+                    {% endif %}
+
+                </td>
+
+                <td class="reviewer">
+
+                    {% if application.reviewed_by %}
+                        {{ application.reviewed_by.username }}
+
+                        {% if application.reviewed_at %}
+                            <br>
+                            <small>{{ application.reviewed_at|date:"d M Y, H:i" }}</small>
+                        {% endif %}
+
+                    {% else %}
+                        —
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if application.status == "application_submitted" or application.status == "under_review" %}
+
+                        <form method="POST" class="action-form">
+
+                            {% csrf_token %}
+
+                            <input
+                                type="hidden"
+                                name="application_id"
+                                value="{{ application.id }}"
+                            >
+
+                            <button
+                                type="submit"
+                                name="decision"
+                                value="approve"
+                                class="approve"
+                                onclick="return confirm('Approve this application?');"
+                            >
+                                Approve
+                            </button>
+
+                            <button
+                                type="submit"
+                                name="decision"
+                                value="reject"
+                                class="reject"
+                                onclick="return confirm('Reject this application?');"
+                            >
+                                Reject
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        —
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="8" class="empty">
+                    No applications found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>

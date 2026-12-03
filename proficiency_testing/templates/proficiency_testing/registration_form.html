@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PT Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #234567;
+        }
+
+        h3 {
+            color: #234567;
+            margin-top: 30px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input:not([type="radio"]), textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        /* Additional Services Section */
+
+        .services-box {
+            background: #f5f8fc;
+            border: 1px solid #d9e3ef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .service-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #e0e6ed;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-question {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        /* Radio button layout */
+
+        .radio-options {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* Handles Django radio widget containers */
+
+        .radio-options > ul,
+        .radio-options > div {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* Handles individual radio options */
+
+        .radio-options li,
+        .radio-options > div > div {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .radio-options label {
+            display: inline-flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            gap: 7px;
+            margin: 0 !important;
+            padding: 0;
+            font-weight: normal;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .radio-options input[type="radio"] {
+            width: auto !important;
+            margin: 0 !important;
+            padding: 0;
+        }
+
+        .note {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* Buttons */
+
+        button {
+            background: #234567;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #16324f;
+        }
+
+        .form-buttons {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .form-buttons button,
+        .form-buttons a {
+            flex: 1;
+            text-align: center;
+            white-space: nowrap;
+            box-sizing: border-box;
+            margin-top: 0;
+        }
+
+        .submit-btn {
+            background: #234567;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #16324f;
+        }
+
+        .back-btn {
+            background: #234567;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .back-btn:hover {
+            background: #16324f;
+        }
+
+        /* Small screen adjustment */
+
+        @media (max-width: 600px) {
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .form-buttons button,
+            .form-buttons a {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ programme.programme_name }}</h1>
+
+    <p style="text-align:center;">
+        Programme Code: {{ programme.programme_code }}
+    </p>
+
+    <hr>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- Laboratory Details -->
+
+        <h3>Laboratory Details</h3>
+
+        <label>Name of the Laboratory</label>
+        {{ form.laboratory_name }}
+
+
+        <!-- Contact Person Details -->
+
+        <h3>Contact Person Details</h3>
+
+        <label>Name</label>
+        {{ form.contact_person_name }}
+
+        <label>Designation</label>
+        {{ form.designation }}
+
+        <label>Email</label>
+        {{ form.contact_person_email }}
+
+
+        <!-- Postal Address -->
+
+        <h3>Postal Address (for Sample Delivery)</h3>
+
+        {{ form.postal_address }}
+
+
+        <!-- Laboratory Contact Details -->
+
+        <h3>Laboratory Contact Details</h3>
+
+        <label>Telephone Number</label>
+        {{ form.telephone_number }}
+
+        <label>Fax Number</label>
+        {{ form.fax_number }}
+
+        <label>Laboratory Email</label>
+        {{ form.laboratory_email }}
+
+
+        <!-- Additional Services -->
+
+        <h3>Additional Services</h3>
+
+        <p class="note">
+            Please indicate whether your laboratory requires any of the
+            following additional services. Applicable charges will be
+            included in your invoice based on your selections.
+        </p>
+
+        <div class="services-box">
+
+            <div class="service-item">
+
+                <div class="service-question">
+                    Do you require the outdoor PT service?
+                </div>
+
+                <div class="radio-options">
+                    {{ form.requires_outdoor_pt }}
+                </div>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <div class="service-question">
+                    Do you require transport facilities?
+                </div>
+
+                <div class="radio-options">
+                    {{ form.requires_transport }}
+                </div>
+
+            </div>
+
+
+            <div class="service-item">
+
+                <div class="service-question">
+                    Do you require subsistence for officers?
+                </div>
+
+                <div class="radio-options">
+                    {{ form.requires_officer_subsistence }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Declaration -->
+
+        <p style="margin-top:30px;" class="note">
+            I wish to participate in the above proficiency testing
+            programme organized by PTU-CMD of the Measurement Units,
+            Standards and Services Department.
+        </p>
+
+
+        <!-- Form Buttons -->
+
+        <div class="form-buttons">
+
+            <button type="submit" class="submit-btn">
+                Register
+            </button>
+
+            <a href="{% url 'programme_details' programme.id %}"
+               class="back-btn">
+                ← Back to Programme Details
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

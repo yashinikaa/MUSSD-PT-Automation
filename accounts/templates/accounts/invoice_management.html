@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Management - MUSSD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #172b4d;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #172b4d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .button {
+            background: #176b52;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #10513e;
+        }
+
+        .status {
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f5e9;
+            color: #256029;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .empty {
+            color: #777;
+            padding: 15px 0;
+        }
+
+        .preview-button {
+            display: inline-block;
+            background: #2457a7;
+            color: white;
+            text-decoration: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+
+        .preview-button:hover {
+            background: #173f80;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Invoice Management</h1>
+    <p>Manage invoices for approved laboratory applications.</p>
+
+    <!-- APPROVED APPLICATIONS -->
+
+    <div class="section">
+
+        <h2>Approved Applications – Ready for Invoicing</h2>
+
+        <table>
+
+            <tr>
+                <th>Laboratory</th>
+                <th>Programme</th>
+                <th>Registration Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for registration in approved_registrations %}
+
+            <tr>
+                <td>{{ registration.laboratory_name }}</td>
+
+                <td>{{ registration.programme.programme_name }}</td>
+
+                <td>{{ registration.registration_date|date:"d M Y" }}</td>
+
+                <td>
+
+                    <a href="{% url 'preview_invoice' registration.id %}"
+                    class="preview-button">
+                        Preview Invoice
+                    </a>
+
+                    <form method="POST"
+                        action="{% url 'generate_invoice' registration.id %}"
+                        onsubmit="return confirm('Generate an invoice for this application?');"
+                        style="display:inline-block; margin-left:5px;">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="button">
+                            Generate Invoice
+                        </button>
+
+                    </form>
+
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4" class="empty">
+                    No approved applications are waiting for invoices.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- GENERATED INVOICES -->
+
+    <div class="section">
+
+        <h2>Generated Invoices</h2>
+
+        <table>
+
+            <tr>
+                <th>Invoice Number</th>
+                <th>Laboratory</th>
+                <th>Programme</th>
+                <th>Invoice Date</th>
+                <th>Total Amount (Rs.)</th>
+                <th>Status</th>
+            </tr>
+
+            {% for invoice in invoices %}
+
+            <tr>
+
+                <td>{{ invoice.invoice_number }}</td>
+
+                <td>{{ invoice.registration.laboratory_name }}</td>
+
+                <td>{{ invoice.registration.programme.programme_name }}</td>
+
+                <td>{{ invoice.invoice_date|date:"d M Y" }}</td>
+
+                <td>{{ invoice.grand_total|floatformat:2 }}</td>
+
+                <td>
+                    <span class="status">{{ invoice.status }}</span>
+                </td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="6" class="empty">
+                    No invoices have been generated yet.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

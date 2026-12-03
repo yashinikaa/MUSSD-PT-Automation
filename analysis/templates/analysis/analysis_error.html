@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PT Analysis Error</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .error {
+            color: #b42318;
+            background: #fee4e2;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        a {
+            display: inline-block;
+            background: #344767;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>PT Statistical Analysis</h2>
+
+    <h3>{{ programme.programme_name }}</h3>
+
+    <div class="error">
+        {{ error_message }}
+    </div>
+
+    <a href="{% url 'mussd_admin_dashboard' %}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

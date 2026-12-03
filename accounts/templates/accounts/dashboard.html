@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laboratory Dashboard - MUSSD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f9;
+            margin: 0;
+        }
+
+        .header {
+            background-color: #183b56;
+            color: white;
+            padding: 25px 40px;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        /* Programme card grid */
+
+        .programmes {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            width: 100%;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            color: #183b56;
+        }
+
+        .card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .card .btn {
+            display: inline-block;
+            background-color: #183b56;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .card .btn:hover {
+            background-color: #245b7a;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 1100px) {
+            .programmes {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .programmes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .programmes {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>MUSSD - Laboratory Dashboard</h2>
+        <p>Welcome to the Proficiency Testing Management System</p>
+    </div>
+
+    <div class="container">
+
+        <h2>Available PT Programmes</h2>
+
+        <div class="programmes">
+
+            {% for programme in programmes %}
+
+                <div class="card">
+
+                    <h3>
+                        {{ programme.programme_name }}
+                    </h3>
+
+                    <p>
+                        <strong>Programme Code:</strong>
+                        {{ programme.programme_code }}
+                    </p>
+
+                    <p>
+                        <strong>Closing Date:</strong>
+                        {{ programme.registration_closing_date|date:"M. d, Y" }}
+                    </p>
+
+                    <a href="{% url 'programme_details' programme.id %}"
+                       class="btn">
+                        View Programme
+                    </a>
+
+                </div>
+
+            {% empty %}
+
+                <p>No active PT programmes are currently available.</p>
+
+            {% endfor %}
+
+            <!-- PT Analysis Card -->
+
+            <div class="card">
+
+                <h3>PT Results & Statistical Analysis</h3>
+
+                <p>
+                    View proficiency testing results, z-scores,
+                    En scores, performance evaluations and graphs.
+                </p>
+
+                <a href="{% url 'analysis' %}" class="btn">
+                    View Analysis
+                </a>
+
+            </div>
+
+        </div>
+        
+    </div>
+
+</body>
+</html>

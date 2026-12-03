@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fee Configuration - MUSSD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        h1, h2 {
+            color: #142b4a;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            color: #334155;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .fee-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr auto;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: end;
+        }
+
+        .remove-button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 11px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-button {
+            background: #285e91;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .save-button {
+            background: #176b52;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #285e91;
+            text-decoration: none;
+        }
+
+        .save-button:hover, .add-button:hover {
+            opacity: 0.9;
+        }
+
+        @media(max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fee-item {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'fee_configuration_management' %}" class="back-button">
+        ← Back to Fee Configuration
+    </a>
+
+    <div class="header">
+
+        <h1>Fee Configuration</h1>
+
+        <p>
+            Configure participation fees and payment information for:
+            <strong>{{ programme.programme_name }}</strong>
+        </p>
+
+    </div>
+
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- DEPARTMENT DETAILS -->
+
+        <div class="section">
+
+            <h2>Department Information</h2>
+
+            <div class="form-group">
+
+                <label>Department Name *</label>
+
+                <input type="text"
+                       name="department_name"
+                       value="{{ configuration.department_name|default:'' }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Department Address</label>
+
+                <textarea name="department_address">{{ configuration.department_address|default:'' }}</textarea>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Telephone Number</label>
+
+                    <input type="text"
+                           name="telephone"
+                           value="{{ configuration.telephone|default:'' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Email Address</label>
+
+                    <input type="email"
+                           name="email"
+                           value="{{ configuration.email|default:'' }}">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- VAT DETAILS -->
+
+        <div class="section">
+
+            <h2>VAT Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>VAT Registration Number</label>
+
+                    <input type="text"
+                           name="vat_registration_number"
+                           value="{{ configuration.vat_registration_number|default:'' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>VAT Percentage (%)</label>
+
+                    <input type="number"
+                           name="vat_percentage"
+                           min="0"
+                           max="100"
+                           step="0.01"
+                           value="{{ configuration.vat_percentage|default:'0.00' }}">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- BANK DETAILS -->
+
+        <div class="section">
+
+            <h2>Bank Information</h2>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Bank Name</label>
+
+                    <input type="text"
+                           name="bank_name"
+                           value="{{ configuration.bank_name|default:'' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Bank Branch</label>
+
+                    <input type="text"
+                           name="bank_branch"
+                           value="{{ configuration.bank_branch|default:'' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Account Name</label>
+
+                    <input type="text"
+                           name="account_name"
+                           value="{{ configuration.account_name|default:'' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Account Number</label>
+
+                    <input type="text"
+                           name="account_number"
+                           value="{{ configuration.account_number|default:'' }}">
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Payment Instructions</label>
+
+                <textarea name="payment_instructions">{{ configuration.payment_instructions|default:'' }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEE ITEMS -->
+
+        <div class="section">
+
+            <h2>Participation Fee Items</h2>
+
+            <p style="color:#64748b; margin-bottom:20px;">
+                Add the charges applicable to this PT programme.
+            </p>
+
+            <div id="fee-items">
+
+                {% for item in fee_items %}
+
+                <div class="fee-item">
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <input type="text"
+                               name="description[]"
+                               value="{{ item.description }}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Quantity</label>
+
+                        <input type="number"
+                               name="quantity[]"
+                               min="0.01"
+                               step="0.01"
+                               value="{{ item.quantity }}"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Unit Price (Rs.)</label>
+
+                        <input type="number"
+                               name="unit_price[]"
+                               min="0"
+                               step="0.01"
+                               value="{{ item.unit_price }}"
+                               required>
+
+                    </div>
+
+                    <button type="button"
+                            class="remove-button"
+                            onclick="removeFeeItem(this)">
+                        Remove
+                    </button>
+
+                </div>
+
+                {% empty %}
+
+                <div class="fee-item">
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <input type="text"
+                               name="description[]"
+                               placeholder="e.g. PT Participation Fee"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Quantity</label>
+
+                        <input type="number"
+                               name="quantity[]"
+                               value="1"
+                               min="0.01"
+                               step="0.01"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Unit Price (Rs.)</label>
+
+                        <input type="number"
+                               name="unit_price[]"
+                               placeholder="0.00"
+                               min="0"
+                               step="0.01"
+                               required>
+
+                    </div>
+
+                    <button type="button"
+                            class="remove-button"
+                            onclick="removeFeeItem(this)">
+                        Remove
+                    </button>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <button type="button"
+                    class="add-button"
+                    onclick="addFeeItem()">
+                + Add Another Fee Item
+            </button>
+
+        </div>
+
+
+        <button type="submit" class="save-button">
+            Save Fee Configuration
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    function addFeeItem() {
+
+        const container = document.getElementById("fee-items");
+
+        const item = document.createElement("div");
+
+        item.className = "fee-item";
+
+        item.innerHTML = `
+
+            <div class="form-group">
+
+                <label>Description</label>
+
+                <input type="text"
+                       name="description[]"
+                       placeholder="Enter fee description"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Quantity</label>
+
+                <input type="number"
+                       name="quantity[]"
+                       value="1"
+                       min="0.01"
+                       step="0.01"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Unit Price (Rs.)</label>
+
+                <input type="number"
+                       name="unit_price[]"
+                       placeholder="0.00"
+                       min="0"
+                       step="0.01"
+                       required>
+
+            </div>
+
+            <button type="button"
+                    class="remove-button"
+                    onclick="removeFeeItem(this)">
+                Remove
+            </button>
+
+        `;
+
+        container.appendChild(item);
+
+    }
+
+
+    function removeFeeItem(button) {
+
+        const container = document.getElementById("fee-items");
+
+        if (container.children.length > 1) {
+
+            button.closest(".fee-item").remove();
+
+        } else {
+
+            alert("At least one fee item is required.");
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

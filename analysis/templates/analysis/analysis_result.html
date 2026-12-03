@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>PT Analysis Results</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        h1, h2 {
+            color: #243b53;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 15px;
+        }
+
+        .summary-item {
+            background: #eef3f8;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .summary-item h3 {
+            margin: 0 0 10px;
+            color: #52677d;
+            font-size: 14px;
+        }
+
+        .summary-item p {
+            font-size: 23px;
+            font-weight: bold;
+            margin: 0;
+            color: #243b53;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #344767;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f4f6f9;
+        }
+
+        .outlier {
+            background: #fff0ed;
+        }
+
+        .satisfactory {
+            color: #16803c;
+            font-weight: bold;
+        }
+
+        .questionable {
+            color: #b7791f;
+            font-weight: bold;
+        }
+
+        .unsatisfactory {
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .history-item {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #344767;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'mussd_admin_dashboard' %}" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+    <div class="card">
+
+        <h1>PT Statistical Analysis Report</h1>
+
+        <h3>{{ programme.programme_name }}</h3>
+
+        <p><strong>Programme Code:</strong> {{ programme.programme_code }}</p>
+
+        <p><strong>Analysis Date:</strong> {{ analysis.created_at|date:"d M Y, h:i A" }}</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Analysis Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-item">
+                <h3>Submitted Laboratories</h3>
+                <p>{{ analysis.number_of_submissions }}</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>Valid Results</h3>
+                <p>{{ analysis.number_of_valid_results }}</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>Outliers</h3>
+                <p>{{ analysis.number_of_outliers }}</p>
+            </div>
+
+            <div class="summary-item">
+                <h3>Standard Deviation (sₚₜ)</h3>
+                <p>{{ analysis.standard_deviation|floatformat:4 }}</p>
+            </div>
+
+        </div>
+
+        <br>
+
+        <p>
+            <strong>Assigned Value:</strong>
+            {{ analysis.assigned_value|floatformat:4 }}
+        </p>
+
+        <p>
+            <strong>Assigned Uncertainty:</strong>
+            {{ analysis.assigned_uncertainty|floatformat:4 }}
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Laboratory Performance Evaluation</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Laboratory</th>
+                        <th>Measured Value</th>
+                        <th>z-score</th>
+                        <th>z Performance</th>
+                        <th>Expanded Uncertainty</th>
+                        <th>En Number</th>
+                        <th>En Performance</th>
+                        <th>Remarks</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in evaluations %}
+
+                    <tr {% if item.is_outlier %}class="outlier"{% endif %}>
+
+                        <td>{{ item.laboratory_name }}</td>
+
+                        <td>{{ item.measured_value|floatformat:4 }}</td>
+
+                        <td>{{ item.z_score|floatformat:4 }}</td>
+
+                        <td>
+                            {{ item.z_performance }}
+                        </td>
+
+                        <td>
+                            {% if item.expanded_uncertainty != None %}
+                                {{ item.expanded_uncertainty|floatformat:4 }}
+                            {% else %}
+                                Not provided
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {% if item.en_value != None %}
+                                {{ item.en_value|floatformat:4 }}
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td>{{ item.en_performance }}</td>
+
+                        <td>
+                            {% if item.is_outlier %}
+                                Outlier
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8">No laboratory evaluations available.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <h2>Graphical Representation of Laboratory Results</h2>
+
+            <div style="
+                background: white;
+                padding: 20px;
+                margin-top: 20px;
+                border-radius: 10px;
+                text-align: center;
+            ">
+
+                <img
+                    src="{{ graph_url }}"
+                    alt="PT Laboratory Results Graph"
+                    style="width: 100%; max-width: 950px; height: auto;"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Grubbs' Test History</h2>
+
+        {% for item in grubbs_history %}
+
+            <div class="history-item">
+
+                <strong>Iteration {{ forloop.counter }}</strong>
+
+                <p>
+                    Number of observations:
+                    {{ item.number_of_observations }}
+                </p>
+
+                <p>
+                    Calculated G:
+                    {{ item.calculated_G|floatformat:4 }}
+                </p>
+
+                <p>
+                    Critical G:
+                    {{ item.critical_G|floatformat:4 }}
+                </p>
+
+                <p>
+                    Decision:
+                    <strong>{{ item.decision }}</strong>
+                </p>
+
+                {% if item.potential_outlier %}
+                    <p>
+                        Detected outlier:
+                        {{ item.potential_outlier }}
+                        ({{ item.outlier_value }})
+                    </p>
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No Grubbs' test history available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

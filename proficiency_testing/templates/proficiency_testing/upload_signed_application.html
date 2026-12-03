@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Signed Application</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 30px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #234567;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .programme-info {
+            background: #eef4fa;
+            border-left: 5px solid #3572a5;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 28px;
+            line-height: 1.8;
+        }
+
+        .instructions {
+            background: #fff8e8;
+            border: 1px solid #f1dfad;
+            padding: 18px;
+            border-radius: 7px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-top: 0;
+        }
+
+        .upload-section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #333;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            background: #fafafa;
+            box-sizing: border-box;
+        }
+
+        .file-note {
+            font-size: 13px;
+            color: #777;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            background: #245b8f;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #173f68;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #234567;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #173f68;
+        }
+
+        .errorlist {
+            color: #c0392b;
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Upload Signed Registration Application</h1>
+
+    <p class="subtitle">
+        Submit your signed registration application for review
+        by the Measurement Units, Standards and Services Department.
+    </p>
+
+    <div class="programme-info">
+
+        <strong>Programme:</strong>
+        {{ registration.programme.programme_name }}
+        <br>
+
+        <strong>Programme Code:</strong>
+        {{ registration.programme.programme_code }}
+        <br>
+
+        <strong>Laboratory:</strong>
+        {{ registration.laboratory_name }}
+
+    </div>
+
+    <div class="instructions">
+
+        <h3>Before uploading</h3>
+
+        <ol>
+            <li>Download the registration application PDF.</li>
+            <li>Print the application.</li>
+            <li>Complete the required signature section.</li>
+            <li>Scan the signed application.</li>
+            <li>Save the scanned document as a PDF file.</li>
+            <li>Upload the PDF using the form below.</li>
+        </ol>
+
+        <strong>Note:</strong>
+        Only PDF files up to 10 MB are accepted.
+
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <div class="upload-section">
+
+            <label for="{{ form.signed_application.id_for_label }}">
+                Select Signed Application (PDF)
+            </label>
+
+            {{ form.signed_application }}
+
+            {% if form.signed_application.errors %}
+                {{ form.signed_application.errors }}
+            {% endif %}
+
+            <p class="file-note">
+                Accepted format: PDF | Maximum file size: 10 MB
+            </p>
+
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" class="submit-btn">
+                Submit Signed Application
+            </button>
+
+            <a
+                href="{% url 'programme_details' registration.programme.id %}"
+                class="back-btn"
+            >
+                ← Back to Programme Details
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

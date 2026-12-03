@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>PT Result Submission</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .document-details {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .section {
+            margin-top: 30px;
+        }
+
+        .section h3 {
+            background: #e9eef5;
+            padding: 12px;
+            border-left: 5px solid #24527a;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 9px;
+            text-align: center;
+        }
+
+        th {
+            background: #edf1f5;
+        }
+
+        td input {
+            min-width: 90px;
+        }
+
+        .calibration-box {
+            border: 1px solid #d5dce5;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .subheading {
+            margin-top: 25px;
+            color: #24527a;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 8px 5px 8px 0;
+            font-weight: bold;
+        }
+
+        .add-button {
+            background: #e1edf8;
+            color: #24527a;
+        }
+
+        .draft-button {
+            background: #64748b;
+            color: white;
+        }
+
+        .submit-button {
+            background: #24527a;
+            color: white;
+        }
+
+        .remove-button {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .actions {
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+
+        .result-preview {
+            background: #eef7ee;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .note {
+            color: #555;
+            font-size: 13px;
+        }
+
+        .readonly-value {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    {% if messages %}
+    {% for message in messages %}
+        <div style="
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #fff3cd;
+            color: #856404;
+        ">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+    <div class="header">
+
+        <h2>MUSSD</h2>
+
+        <h3>CHEMICAL METROLOGY DIVISION</h3>
+
+        
+
+        <h2>RESULT SUBMISSION TEMPLATE</h2>
+
+        <div class="document-details">
+
+            <span>PAGE NO: 1 to 3</span>
+            <span>REF NO: CMD/PT/UR/04</span>
+            <span>EFFECTIVE DATE: 2021.10.01</span>
+            <span>REVISION NO: 00</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <h3>{{ programme.programme_name }}</h3>
+
+        <p>
+            <strong>Laboratory Name:</strong>
+            {{ registration.laboratory_name }}
+        </p>
+
+        <p>
+            <strong>Programme Code:</strong>
+            {{ programme.programme_code }}
+        </p>
+
+    </div>
+
+
+    {% if read_only %}
+
+        <div class="section">
+
+            <h3>Result Submission Status</h3>
+
+            <p>
+                <strong>Status:</strong> Successfully Submitted
+            </p>
+
+            <p>
+                <strong>Submitted At:</strong>
+                {{ result.submitted_at }}
+            </p>
+
+            <p>
+                <strong>Sample Code:</strong>
+                {{ result.sample_code }}
+            </p>
+
+            <p>
+                <strong>Measurement Date:</strong>
+                {{ result.measurement_date }}
+            </p>
+
+            <h3>Final Results</h3>
+
+            <p>
+                <strong>Measurement Result:</strong>
+                {{ result.measured_value }}
+            </p>
+
+            <p>
+                <strong>Combined Standard Uncertainty:</strong>
+                {{ result.combined_standard_uncertainty }}
+            </p>
+
+            <p>
+                <strong>Coverage Factor:</strong>
+                {{ result.coverage_factor }}
+            </p>
+
+            <p>
+                <strong>Expanded Uncertainty:</strong>
+                {{ result.expanded_uncertainty }}
+            </p>
+
+            <p>
+                Your submitted results are now read-only.
+                Contact MUSSD if a correction is required.
+            </p>
+
+        </div>
+
+        <h3>Electrode Calibration Details</h3>
+
+{% for calibration in result.calibrations.all %}
+
+    <h4>Electrode Calibration {{ calibration.calibration_number }}</h4>
+
+    <p>
+        <strong>Measurement Temperature:</strong>
+        {{ calibration.measurement_temperature }} °C
+    </p>
+
+    <p>
+        <strong>Indicated Slope:</strong>
+        {{ calibration.indicated_slope }}
+    </p>
+
+    <h4>Standard Buffer Readings</h4>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <tr>
+            <th>Standard Buffer pH</th>
+            <th>Measured Potential</th>
+            <th>Measured Temperature</th>
+            <th>Unit</th>
+        </tr>
+
+        {% for reading in calibration.readings.all %}
+        <tr>
+            <td>{{ reading.standard_buffer_ph }}</td>
+            <td>{{ reading.measured_potential }}</td>
+            <td>{{ reading.measured_temperature }}</td>
+            <td>{{ reading.temperature_unit }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h4>Sample Measurements</h4>
+
+    <table border="1" cellpadding="8" cellspacing="0" width="100%">
+        <tr>
+            <th>Measurement Number</th>
+            <th>Measured pH</th>
+            <th>Measured Potential</th>
+            <th>Measured Temperature</th>
+            <th>Unit</th>
+        </tr>
+
+        {% for measurement in calibration.sample_measurements.all %}
+        <tr>
+            <td>{{ measurement.measurement_number }}</td>
+            <td>{{ measurement.measured_ph_value }}</td>
+            <td>{{ measurement.measured_potential }}</td>
+            <td>{{ measurement.measured_temperature }}</td>
+            <td>{{ measurement.temperature_unit }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div style="margin-bottom: 20px;">
+    <a href="{% url 'programme_details' programme.id %}"
+       style="
+           display: inline-block;
+           padding: 10px 20px;
+           background-color: #555;
+           color: white;
+           text-decoration: none;
+           border-radius: 6px;
+           font-weight: bold;
+       ">
+        ← Back to Programme
+    </a>
+</div>
+
+{% empty %}
+    <p>No electrode calibration records found.</p>
+{% endfor %}
+
+    {% else %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="section">
+
+                <h3>Laboratory Details</h3>
+
+                <div class="form-group">
+                    {{ result_form.sample_code.label_tag }}
+                    {{ result_form.sample_code }}
+                </div>
+
+                <div class="form-group">
+                    {{ result_form.measurement_date.label_tag }}
+                    {{ result_form.measurement_date }}
+                </div>
+
+            </div>
+
+
+            <div class="section">
+
+                <h3>Results for Electrode Calibration</h3>
+
+                <p class="note">
+                    Add a separate calibration section for each
+                    electrode calibration performed.
+                </p>
+
+                <div id="calibrations"></div>
+
+                <button type="button"
+                        class="add-button"
+                        onclick="addCalibration()">
+
+                    + Add Electrode Calibration
+
+                </button>
+
+                <input type="hidden"
+                       name="calibration_count"
+                       id="calibration_count"
+                       value="0">
+
+            </div>
+
+
+            <div class="section">
+
+                <h3>Final Results</h3>
+
+                <div class="result-preview">
+
+                    <strong>Automatically Calculated Measurement Result:</strong>
+
+                    <p id="mean-result">
+                        No sample measurements entered.
+                    </p>
+
+                    <p class="note">
+                        The system calculates the arithmetic mean
+                        of all entered sample pH measurements.
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    {{ result_form.combined_standard_uncertainty.label_tag }}
+
+                    {{ result_form.combined_standard_uncertainty }}
+
+                </div>
+
+                <div class="form-group">
+
+                    {{ result_form.coverage_factor.label_tag }}
+
+                    {{ result_form.coverage_factor }}
+
+                </div>
+
+                <div class="form-group">
+
+                    {{ result_form.expanded_uncertainty.label_tag }}
+
+                    {{ result_form.expanded_uncertainty }}
+
+                </div>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button type="submit"
+                        name="action"
+                        value="draft"
+                        class="draft-button">
+
+                    Save Draft
+
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="submit"
+                        class="submit-button"
+                        onclick="return confirm('Are you sure you want to submit your final PT results to MUSSD? You will not be able to edit them afterwards.')">
+
+                    Final Submit
+
+                </button>
+
+                <a href="{% url 'programme_details' programme.id %}"
+   style="
+       display: inline-block;
+       padding: 10px 18px;
+       background-color: #64748b;
+       color: white;
+       text-decoration: none;
+       border-radius: 6px;
+       margin-bottom: 20px;
+       font-weight: 600;
+   ">
+    ← Back to Programme
+</a>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</div>
+
+
+{% if not read_only %}
+
+<script>
+
+let calibrationIndex = 0;
+
+
+function addCalibration() {
+
+    const container = document.getElementById("calibrations");
+
+    const index = calibrationIndex;
+
+    const box = document.createElement("div");
+
+    box.className = "calibration-box";
+
+    box.innerHTML = `
+
+        <h3>Electrode Calibration ${index + 1}</h3>
+
+        <button type="button"
+                class="remove-button"
+                onclick="removeCalibration(this)">
+
+            Remove Calibration
+
+        </button>
+
+        <div class="form-group">
+
+            <label>Measurement Temperature (°C)</label>
+
+            <input type="number"
+                   step="any"
+                   name="calibration-${index}-measurement_temperature">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Indicated Slope in the pH Meter</label>
+
+            <input type="number"
+                   step="any"
+                   name="calibration-${index}-indicated_slope">
+
+        </div>
+
+
+        <h4 class="subheading">Standard Buffer Measurements</h4>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Standard Buffer pH</th>
+                    <th>Measured Potential</th>
+                    <th>Measured Temperature</th>
+                    <th>Unit of T</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="readings-${index}"></tbody>
+
+        </table>
+
+        <input type="hidden"
+               name="reading_count_${index}"
+               id="reading-count-${index}"
+               value="0">
+
+        <button type="button"
+                class="add-button"
+                onclick="addReading(${index})">
+
+            + Add Buffer Reading
+
+        </button>
+
+
+        <h4 class="subheading">Results for Measuring Sample</h4>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Measurement Number</th>
+                    <th>Measured pH Value</th>
+                    <th>Measured Potential</th>
+                    <th>Measured Temperature</th>
+                    <th>Unit of T</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="measurements-${index}"></tbody>
+
+        </table>
+
+        <input type="hidden"
+               name="measurement_count_${index}"
+               id="measurement-count-${index}"
+               value="0">
+
+        <button type="button"
+                class="add-button"
+                onclick="addMeasurement(${index})">
+
+            + Add Sample Measurement
+
+        </button>
+
+    `;
+
+    container.appendChild(box);
+
+    calibrationIndex++;
+
+    updateCalibrationCount();
+
+    // Initial buffer readings
+    addReading(index);
+    addReading(index);
+
+    // Initial five sample measurements
+    for (let i = 0; i < 5; i++) {
+        addMeasurement(index);
+    }
+
+}
+
+
+function addReading(calibration) {
+
+    const tbody = document.getElementById(
+        `readings-${calibration}`
+    );
+
+    const countInput = document.getElementById(
+        `reading-count-${calibration}`
+    );
+
+    const rowIndex = parseInt(countInput.value);
+
+    const row = document.createElement("tr");
+
+    const prefix = `reading-${calibration}-${rowIndex}`;
+
+    row.innerHTML = `
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-standard_buffer_ph">
+        </td>
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-measured_potential">
+        </td>
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-measured_temperature">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="${prefix}-temperature_unit"
+                   placeholder="°C">
+        </td>
+
+        <td>
+            <button type="button"
+                    class="remove-button"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+        </td>
+
+    `;
+
+    tbody.appendChild(row);
+
+    countInput.value = rowIndex + 1;
+
+}
+
+
+function addMeasurement(calibration) {
+
+    const tbody = document.getElementById(
+        `measurements-${calibration}`
+    );
+
+    const countInput = document.getElementById(
+        `measurement-count-${calibration}`
+    );
+
+    const rowIndex = parseInt(countInput.value);
+
+    const row = document.createElement("tr");
+
+    const prefix = `measurement-${calibration}-${rowIndex}`;
+
+    row.innerHTML = `
+
+        <td>
+            <input type="number"
+                   name="${prefix}-measurement_number"
+                   value="${rowIndex + 1}">
+        </td>
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-measured_ph_value"
+                   class="ph-value"
+                   oninput="calculateMean()">
+        </td>
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-measured_potential">
+        </td>
+
+        <td>
+            <input type="number"
+                   step="any"
+                   name="${prefix}-measured_temperature">
+        </td>
+
+        <td>
+            <input type="text"
+                   name="${prefix}-temperature_unit"
+                   placeholder="°C">
+        </td>
+
+        <td>
+            <button type="button"
+                    class="remove-button"
+                    onclick="removeRow(this); calculateMean();">
+
+                Remove
+
+            </button>
+        </td>
+
+    `;
+
+    tbody.appendChild(row);
+
+    countInput.value = rowIndex + 1;
+
+}
+
+
+function removeRow(button) {
+
+    button.closest("tr").remove();
+
+}
+
+
+function removeCalibration(button) {
+
+    button.closest(".calibration-box").remove();
+
+    updateCalibrationCount();
+
+}
+
+
+function updateCalibrationCount() {
+
+    const count = document.querySelectorAll(
+        ".calibration-box"
+    ).length;
+
+    document.getElementById(
+        "calibration_count"
+    ).value = count;
+
+}
+
+
+function calculateMean() {
+
+    const inputs = document.querySelectorAll(".ph-value");
+
+    let values = [];
+
+    inputs.forEach(input => {
+
+        if (input.value.trim() !== "") {
+
+            const value = Number(input.value);
+
+            if (Number.isFinite(value)) {
+                values.push(value);
+            }
+
+        }
+
+    });
+
+    const output = document.getElementById("mean-result");
+
+    if (values.length === 0) {
+
+        output.innerText = "No sample measurements entered.";
+
+        return;
+
+    }
+
+    const mean = values.reduce(
+        (total, value) => total + value, 0
+    ) / values.length;
+
+    output.innerText = mean.toFixed(4);
+
+}
+
+
+// Start with one calibration
+addCalibration();
+
+</script>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Sample Dispatch</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        h2 {
+            color: #17365d;
+            font-size: 18px;
+            margin-top: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .programme-info {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        input[type="checkbox"] {
+            width: auto;
+            margin-right: 8px;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .confirmation-box {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .confirmation-box label {
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button, .back-button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .save-button {
+            background: #17365d;
+            color: white;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 13px;
+        }
+
+        .help-text {
+            color: #777;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Edit Sample Dispatch Details</h1>
+
+        <div class="programme-info">
+            <strong>Programme:</strong>
+            {{ shipment.registration.programme.programme_name }}
+            <br>
+
+            <strong>Programme Code:</strong>
+            {{ shipment.registration.programme.programme_code }}
+            <br>
+
+            <strong>Laboratory:</strong>
+            {{ shipment.registration.laboratory_name }}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <!-- DELIVERY INFORMATION -->
+
+            <h2>Delivery Information</h2>
+
+            {% for field in form %}
+                {% if field.name == "delivery_method" or field.name == "dispatch_status" or field.name == "dispatch_date" %}
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+
+                {% endif %}
+            {% endfor %}
+
+
+            <!-- COURIER DETAILS -->
+
+            <div id="courier-section" class="section">
+
+                <h2>Courier Delivery Details</h2>
+
+                {% for field in form %}
+                    {% if field.name == "courier_service" or field.name == "tracking_number" or field.name == "expected_delivery_date" or field.name == "delivery_date" %}
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+
+                    {% endif %}
+                {% endfor %}
+
+            </div>
+
+
+            <!-- LABORATORY COLLECTION DETAILS -->
+
+            <div id="collection-section" class="section">
+
+                <h2>Laboratory Collection Details</h2>
+
+                {% for field in form %}
+                    {% if field.name == "collected_by" or field.name == "collector_contact_number" or field.name == "collection_date" or field.name == "collection_time" or field.name == "collection_reference" %}
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <p class="error">{{ error }}</p>
+                        {% endfor %}
+
+                    {% endif %}
+                {% endfor %}
+
+                <div class="confirmation-box">
+
+                    {% for field in form %}
+                        {% if field.name == "collection_confirmed_by_staff" %}
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field }}
+                                {{ field.label }}
+                            </label>
+
+                            {% for error in field.errors %}
+                                <p class="error">{{ error }}</p>
+                            {% endfor %}
+
+                        {% endif %}
+                    {% endfor %}
+
+                    <p class="help-text">
+                        Confirm this only after the sample has been
+                        physically handed over to the laboratory representative.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button type="submit" class="save-button">
+                    Save Changes
+                </button>
+
+                <a href="{% url 'sample_dispatch_management' %}"
+                   class="back-button">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    function updateDeliverySections() {
+
+        const deliveryMethod = document.getElementById(
+            "id_delivery_method"
+        );
+
+        const courierSection = document.getElementById(
+            "courier-section"
+        );
+
+        const collectionSection = document.getElementById(
+            "collection-section"
+        );
+
+        if (deliveryMethod.value === "courier") {
+
+            courierSection.classList.remove("hidden");
+            collectionSection.classList.add("hidden");
+
+        } else if (deliveryMethod.value === "collection") {
+
+            courierSection.classList.add("hidden");
+            collectionSection.classList.remove("hidden");
+
+        }
+
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const deliveryMethod = document.getElementById(
+            "id_delivery_method"
+        );
+
+        updateDeliverySections();
+
+        deliveryMethod.addEventListener(
+            "change",
+            updateDeliverySections
+        );
+
+    });
+
+</script>
+
+</body>
+</html>

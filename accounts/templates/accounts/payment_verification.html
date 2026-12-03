@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Verification | MUSSD</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #666;
+        }
+
+        .back-btn {
+            background: #17365d;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+        }
+
+        .payment-card h2 {
+            color: #17365d;
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .detail-label {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .proof-link {
+            display: inline-block;
+            margin-top: 20px;
+            background: #e8f0fe;
+            color: #174ea6;
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .status {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Payment Verification</h1>
+            <p class="subtitle">
+                Review laboratory payment submissions and verify bank payment slips.
+            </p>
+        </div>
+
+        <a href="{% url 'mussd_admin_dashboard' %}" class="back-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% if pending_payments %}
+
+        {% for payment in pending_payments %}
+
+            <div class="payment-card">
+
+                <h2>Payment Submission #{{ payment.id }}</h2>
+
+                <span class="status">Awaiting Verification</span>
+
+                <div class="details-grid" style="margin-top: 22px;">
+
+                    <div>
+                        <div class="detail-label">Laboratory</div>
+                        <div class="detail-value">
+                            {{ payment.invoice.registration.laboratory }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">PT Programme</div>
+                        <div class="detail-value">
+                            {{ payment.invoice.registration.programme }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Invoice Number</div>
+                        <div class="detail-value">
+                            {{ payment.invoice.invoice_number }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Invoice Total</div>
+                        <div class="detail-value">
+                            Rs. {{ payment.invoice.grand_total|floatformat:2 }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Payment Date</div>
+                        <div class="detail-value">
+                            {{ payment.payment_date|date:"M d, Y" }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Amount Paid</div>
+                        <div class="detail-value">
+                            Rs. {{ payment.amount_paid|floatformat:2 }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Transaction Reference</div>
+                        <div class="detail-value">
+                            {{ payment.transaction_reference }}
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Submitted On</div>
+                        <div class="detail-value">
+                            {{ payment.uploaded_at|date:"M d, Y - H:i" }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="{{ payment.payment_proof.url }}"
+                    target="_blank"
+                    class="proof-link">
+                        View Bank Payment Slip
+                    </a>
+
+                    <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+                    <h3 style="color: #17365d;">Verification Decision</h3>
+
+                    <form method="POST"
+                        action="{% url 'review_payment' payment.id %}">
+
+                        {% csrf_token %}
+
+                        <label for="comments-{{ payment.id }}">
+                            MUSSD Comments
+                        </label>
+
+                        <textarea
+                            id="comments-{{ payment.id }}"
+                            name="admin_comments"
+                            rows="3"
+                            placeholder="Enter comments or reason for rejection..."
+                            style="width: 100%; padding: 12px; margin: 10px 0 18px;
+                                border: 1px solid #ccc; border-radius: 6px;
+                                resize: vertical; font-family: Arial;">
+                        </textarea>
+
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+
+                            <button type="submit"
+                                    name="action"
+                                    value="approve"
+                                    onclick="return confirm('Are you sure you want to approve this payment?');"
+                                    style="background: #218838; color: white;
+                                        padding: 11px 22px; border: none;
+                                        border-radius: 6px; cursor: pointer;">
+                                ✓ Approve Payment
+                            </button>
+
+                            <button type="submit"
+                                    name="action"
+                                    value="reject"
+                                    onclick="return confirm('Are you sure you want to reject this payment?');"
+                                    style="background: #dc3545; color: white;
+                                        padding: 11px 22px; border: none;
+                                        border-radius: 6px; cursor: pointer;">
+                                ✕ Reject Payment
+                            </button>
+
+                        </div>
+
+                    </form>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-message">
+            <h3>No Pending Payments</h3>
+            <p>There are currently no payment submissions awaiting verification.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

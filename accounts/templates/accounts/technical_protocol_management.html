@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Protocol Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 8px;
+        }
+
+        .back-button {
+            background: #6c757d;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .programme-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .programme-card h3 {
+            color: #17365d;
+            margin: 0 0 8px;
+        }
+
+        .programme-card p {
+            margin: 5px 0;
+            color: #666;
+        }
+
+        .manage-button {
+            background: #17365d;
+            color: white;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .manage-button:hover {
+            background: #24558a;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            color: #777;
+        }
+
+        @media (max-width: 650px) {
+            .programme-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Technical Protocol Management</h1>
+            <p>Manage technical protocol information for PT programmes.</p>
+        </div>
+
+        <a href="{% url 'mussd_admin_dashboard' %}" class="back-button">
+            Back to Dashboard
+        </a>
+    </div>
+
+    {% for programme in programmes %}
+
+        <div class="programme-card">
+
+            <div>
+                <h3>{{ programme.programme_name }}</h3>
+
+                <p><strong>Programme Code:</strong> {{ programme.programme_code }}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {% if programme.is_active %}
+                        Active
+                    {% else %}
+                        Inactive
+                    {% endif %}
+                </p>
+            </div>
+
+            <a href="{% url 'manage_technical_protocol_sections' programme.id %}"
+               class="manage-button">
+                Manage Technical Protocol
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            No PT programmes are available.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

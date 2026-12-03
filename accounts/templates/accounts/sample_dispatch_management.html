@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sample Dispatch Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .programme-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .programme-card h2 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        .programme-code {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .count {
+            background: #e8eef7;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 18px;
+        }
+
+        .manage-button {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #17365d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .manage-button:hover {
+            background: #244b78;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 18px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'mussd_admin_dashboard' %}" class="back-button">
+        Back to Dashboard
+    </a>
+
+    <h1>Sample Dispatch Management</h1>
+
+    <p class="subtitle">
+        View PT programmes and manage sample dispatch for laboratories
+        with approved applications and verified payments.
+    </p>
+
+    {% for item in programme_data %}
+
+        <div class="programme-card">
+
+            <h2>{{ item.programme.programme_name }}</h2>
+
+            <p class="programme-code">
+                Programme Code: {{ item.programme.programme_code }}
+            </p>
+
+            <div class="count">
+                <strong>Eligible Laboratories:</strong>
+                {{ item.registered_count }}
+            </div>
+
+            <a href="{% url 'programme_sample_dispatch' item.programme.id %}"
+               class="manage-button">
+                Manage Dispatch
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No PT programmes found.</h3>
+            <p>Available PT programmes will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

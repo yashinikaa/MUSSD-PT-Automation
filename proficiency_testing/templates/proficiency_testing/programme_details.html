@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ programme.programme_name }}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 35px;
+            color: #333;
+        }
+
+        /* PAGE HEADER */
+
+        .page-header {
+            max-width: 1500px;
+            margin: 0 auto 25px auto;
+        }
+
+        /* BACK TO DASHBOARD BUTTON */
+
+        .back-dashboard {
+            display: inline-block;
+            background: #e7eff8;
+            color: #245b8f;
+            padding: 11px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 22px;
+            transition: 0.2s;
+        }
+
+        .back-dashboard:hover {
+            background: #d5e5f5;
+            color: #17365d;
+            transform: translateX(-3px);
+        }
+
+        .page-header h1 {
+            color: #17365d;
+            margin-bottom: 12px;
+            font-size: 32px;
+        }
+
+        .programme-code {
+            display: inline-block;
+            background: #e7eff8;
+            color: #245b8f;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 8px 14px;
+            border-radius: 20px;
+        }
+
+        /* MAIN LAYOUT */
+
+        .main-layout {
+            max-width: 1500px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr);
+            gap: 25px;
+            align-items: start;
+        }
+
+        /* MAIN CARDS */
+
+        .information-card,
+        .participation-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            min-width: 0;
+        }
+
+        /* INFORMATION SECTIONS */
+
+        .detail-section {
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: #17365d;
+            font-size: 22px;
+            margin: 0 0 18px 0;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #edf1f5;
+        }
+
+        .heading-icon {
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e7eff8;
+            color: #1769aa;
+            border-radius: 8px;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .section-content {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .section-content p {
+            margin-top: 0;
+        }
+
+        /* SAMPLE INFORMATION */
+
+        .sample-box {
+            background: #f1f7fd;
+            border-left: 4px solid #1769aa;
+            padding: 18px;
+            border-radius: 7px;
+        }
+
+        /* PROGRAMME TIMELINE */
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .date-card {
+            background: #f7f9fc;
+            border: 1px solid #e8edf3;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .date-label {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .date-value {
+            color: #17365d;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* TECHNICAL INFORMATION */
+
+        .technical-box {
+            background: #f8fafc;
+            border: 1px solid #e9eef4;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        /* PROGRAMME CONDITIONS */
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .condition-card {
+            background: #fafbfd;
+            border: 1px solid #e8edf3;
+            padding: 17px;
+            border-radius: 8px;
+        }
+
+        .condition-card h4 {
+            color: #245b8f;
+            font-size: 16px;
+            margin: 0 0 12px 0;
+        }
+
+        .condition-card p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        /* PARTICIPATION PANEL */
+
+        .participation-card {
+            border: 1px solid #e8edf3;
+        }
+
+        .participation-card h2 {
+            color: #17365d;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .panel-description {
+            color: #667085;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 22px;
+        }
+
+        .participation-card hr {
+            border: none;
+            border-top: 1px solid #e9eef4;
+            margin: 22px 0;
+        }
+
+        /* ACTION SECTION */
+
+        .action-section {
+            margin-top: 20px;
+        }
+
+        .action-section h3 {
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-size: 21px;
+            color: #245b8f;
+        }
+
+        /* REGISTER BUTTON */
+
+        .register-btn {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, #1769aa, #245b8f);
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .register-btn:hover {
+            background: #104c7c;
+            transform: translateY(-2px);
+        }
+
+        /* REGISTRATION STATUS */
+
+        .registration-status {
+            background: #fff4e5;
+            color: #a65c00;
+            border: 1px solid #ffdfad;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* SUCCESSFUL REGISTRATION */
+
+        .registration-success {
+            background: #f0faf4;
+            border: 1px solid #b7e4c7;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .registration-success h4 {
+            color: #218838;
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .registration-success p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 13px;
+            color: #455b4b;
+        }
+
+        .registration-success hr {
+            border-top: 1px solid #d5eadc;
+            margin: 17px 0;
+        }
+
+        .success-note {
+            color: #218838 !important;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* PROGRESS TRACKER */
+
+        .progress-heading {
+            color: #17365d;
+            font-size: 22px;
+            margin-top: 25px;
+            margin-bottom: 22px;
+        }
+
+        .progress-tracker {
+            padding: 5px 0;
+        }
+
+        .progress-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 23px;
+            position: relative;
+        }
+
+        .progress-item:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 36px;
+            width: 2px;
+            height: calc(100% - 5px);
+            background: #e0e7ef;
+        }
+
+        .progress-icon {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            border-radius: 50%;
+            background: #edf1f5;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .progress-item.completed .progress-icon {
+            background: #d9f2e1;
+            color: #218838;
+        }
+
+        .progress-item.current .progress-icon {
+            background: #dceeff;
+            color: #1769aa;
+            border: 2px solid #1769aa;
+        }
+
+        .progress-content {
+            padding-top: 2px;
+        }
+
+        .progress-content h4 {
+            margin: 3px 0 7px;
+            color: #333;
+            font-size: 17px;
+        }
+
+        .progress-content p {
+            margin: 0;
+            color: #777;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .progress-content .stage-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #f1f3f5;
+            font-size: 12px;
+            font-weight: bold;
+            color: #777;
+        }
+
+        .progress-item.completed .stage-status {
+            background: #e1f5e8;
+            color: #218838;
+        }
+
+        .progress-item.current .stage-status {
+            background: #e4f1ff;
+            color: #1769aa;
+        }
+
+        /* CURRENT ACTION */
+
+        .current-action {
+            background: #f1f7fd;
+            border: 1px solid #d5e7f7;
+            border-left: 5px solid #1769aa;
+            padding: 19px;
+            border-radius: 8px;
+            margin-top: 25px;
+        }
+
+        .current-action h4 {
+            color: #17365d;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .current-action p {
+            color: #526579;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 850px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .information-card,
+            .participation-card {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .timeline-grid,
+            .conditions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 23px;
+            }
+        }
+
+        /* INVOICE & PAYMENT SECTION */
+
+.invoice-section {
+    background: #f8fafc;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 25px;
+    border: 1px solid #e2e8f0;
+}
+
+.invoice-section h3 {
+    color: #17365d;
+    font-size: 21px;
+    margin-top: 0;
+    margin-bottom: 18px;
+    padding-bottom: 13px;
+    border-bottom: 2px solid #edf1f5;
+}
+
+.invoice-details {
+    background: #ffffff;
+    padding: 17px;
+    border: 1px solid #e8edf3;
+    border-radius: 8px;
+}
+
+.invoice-details p {
+    margin: 12px 0;
+    color: #526579;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.invoice-details strong {
+    color: #17365d;
+}
+
+.invoice-download-btn {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    padding: 13px;
+    background: linear-gradient(135deg, #1769aa, #245b8f);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.invoice-download-btn:hover {
+    background: #104c7c;
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- PAGE HEADER -->
+
+<div class="page-header">
+
+    <!-- BACK TO DASHBOARD -->
+
+    <a href="{% url 'dashboard' %}" class="back-dashboard">
+        ← Back to Dashboard
+    </a>
+
+    <h1>{{ programme.programme_name }}</h1>
+
+    <div class="programme-code">
+        Programme Code: {{ programme.programme_code }}
+    </div>
+
+</div>
+
+
+<div class="main-layout">
+
+
+    <!-- LEFT COLUMN: PROGRAMME INFORMATION -->
+
+    <div class="information-card">
+
+
+        <!-- PROGRAMME OVERVIEW -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">📋</span>
+                Programme Overview
+            </h3>
+
+            <div class="section-content">
+                {{ programme.description|linebreaks }}
+            </div>
+
+        </div>
+
+
+        <!-- ORGANIZER -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">🏢</span>
+                Programme Organizer
+            </h3>
+
+            <div class="section-content">
+                {{ programme.organizer|linebreaks }}
+            </div>
+
+        </div>
+
+
+        <!-- SAMPLE INFORMATION -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">🧪</span>
+                Sample Information
+            </h3>
+
+            <div class="sample-box section-content">
+                {{ programme.sample|linebreaks }}
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAMME SCHEDULE -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">📅</span>
+                Programme Timeline
+            </h3>
+
+            <div class="timeline-grid">
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Registration Start Date
+                    </div>
+
+                    <div class="date-value">
+                        {{ programme.registration_start_date|date:"M. d, Y"|default:"Not specified" }}
+                    </div>
+                </div>
+
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Registration Closing Date
+                    </div>
+
+                    <div class="date-value">
+                        {{ programme.registration_closing_date|date:"M. d, Y"|default:"Not specified" }}
+                    </div>
+                </div>
+
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Sample Dispatching Start Date
+                    </div>
+
+                    <div class="date-value">
+                        {{ programme.sample_dispatching_start_date|date:"M. d, Y"|default:"Not specified" }}
+                    </div>
+                </div>
+
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Sample Dispatching Closing Date
+                    </div>
+
+                    <div class="date-value">
+                        {{ programme.sample_dispatching_closing_date|date:"M. d, Y"|default:"Not specified" }}
+                    </div>
+                </div>
+
+
+                <div class="date-card">
+                    <div class="date-label">
+                        Result Submitting Closing Date
+                    </div>
+
+                    <div class="date-value">
+                        {{ programme.result_submitting_closing_date|date:"M. d, Y"|default:"Not specified" }}
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TECHNICAL INSTRUCTIONS -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">📖</span>
+                Programme Instructions
+            </h3>
+
+            <div class="technical-box section-content">
+                {{ programme.instructions|linebreaks }}
+            </div>
+
+        </div>
+
+
+        <!-- PROGRAMME CONDITIONS -->
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">ℹ️</span>
+                Programme Conditions & Technical Details
+            </h3>
+
+            <div class="conditions-grid">
+
+                <div class="condition-card">
+
+                    <h4>💰 Participation Fee</h4>
+
+                    <p>
+                        {{ programme.participation_fee|default:"Not specified"|linebreaksbr }}
+                    </p>
+
+                </div>
+
+
+                <div class="condition-card">
+
+                    <h4>🔒 Confidentiality</h4>
+
+                    <p>
+                        {{ programme.confidentiality|default:"Not specified"|linebreaksbr }}
+                    </p>
+
+                </div>
+
+
+                <div class="condition-card">
+
+                    <h4>🎯 Reference Value</h4>
+
+                    <p>
+                        {{ programme.reference_value|default:"Not specified"|linebreaksbr }}
+                    </p>
+
+                </div>
+
+
+                <div class="condition-card">
+
+                    <h4>📊 Evaluation Criteria</h4>
+
+                    <p>
+                        {{ programme.evaluation_criteria|default:"Not specified"|linebreaksbr }}
+                    </p>
+
+                </div>
+
+            </div>
+
+                </div>
+
+
+        <!-- ADDITIONAL PROGRAMME INFORMATION -->
+
+        {% if custom_fields %}
+
+        <div class="detail-section">
+
+            <h3 class="section-heading">
+                <span class="heading-icon">📌</span>
+                Additional Programme Information
+            </h3>
+
+            <div class="conditions-grid">
+
+                {% for field in custom_fields %}
+
+                <div class="condition-card">
+
+                    <h4>{{ field.field_name }}</h4>
+
+                    <p>
+                        {{ field.field_value|linebreaksbr }}
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- RIGHT COLUMN: PARTICIPATION TRACKER -->
+
+    <div class="participation-card">
+
+        <h2>PT Participation</h2>
+
+        <p class="panel-description">
+            Follow your laboratory's participation progress
+            and access the relevant programme activities.
+        </p>
+
+        <hr>
+
+        <!-- REGISTRATION -->
+
+        <div class="action-section">
+
+            <h3>Registration</h3>
+
+            {% if existing_registration %}
+
+                <div class="registration-success">
+
+                    <h4>✓ Registration Completed</h4>
+
+                    <p>
+                        Your laboratory has already registered
+                        for this PT programme.
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Laboratory:</strong><br>
+                        {{ existing_registration.laboratory_name }}
+                    </p>
+
+                    <p>
+                        <strong>Contact Person:</strong><br>
+                        {{ existing_registration.contact_person_name }}
+                    </p>
+
+                    <p>
+                        <strong>Registration Date:</strong><br>
+                        {{ existing_registration.registration_date|date:"M. d, Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Application Status:</strong><br>
+                        {{ existing_registration.get_status_display }}
+                    </p>
+
+                    <hr>
+
+                    {% if existing_registration.status == "awaiting_signed_application" %}
+
+                        <p>
+                            Please download your registration application,
+                            obtain the necessary signature, and upload
+                            the signed document as a PDF.
+                        </p>
+
+                        <a href="{% url 'upload_signed_application' existing_registration.id %}"
+                        class="register-btn">
+                            Upload Signed Application
+                        </a>
+
+                    {% elif existing_registration.status == "rejected" %}
+
+                        <p>
+                            Your signed application requires corrections.
+                            Please check the comments from MUSSD and upload
+                            the corrected application.
+                        </p>
+
+                        <a href="{% url 'upload_signed_application' existing_registration.id %}"
+                        class="register-btn">
+                            Upload Corrected Application
+                        </a>
+
+                    {% elif existing_registration.status == "application_submitted" %}
+
+                        <p class="success-note">
+                            Your signed application has been submitted
+                            successfully and is awaiting MUSSD review.
+                        </p>
+
+                    {% elif existing_registration.status == "under_review" %}
+
+                        <p class="success-note">
+                            Your signed application is currently being
+                            reviewed by MUSSD.
+                        </p>
+
+                    {% elif existing_registration.status == "approved" %}
+
+                        <p class="success-note">
+                            Your registration application has been
+                            approved by MUSSD.
+                        </p>
+
+                    {% endif %}
+
+                    <a href="{% url 'download_registration_application' existing_registration.id %}"
+                    class="register-btn">
+                        📄 Download Registration Application (PDF)
+                    </a>
+
+                    <a href="{% url 'view_registration_details' existing_registration.id %}"
+                    class="register-btn">
+                        View Registration Details
+                    </a>
+
+                </div>
+
+            {% elif can_register %}
+
+                <p>
+                    Register your laboratory to participate
+                    in this PT programme.
+                </p>
+
+                <a href="{% url 'register_for_pt' programme.id %}"
+                class="register-btn">
+                    Register for This PT
+                </a>
+
+            {% else %}
+
+                <div class="registration-status">
+                    {{ registration_status }}
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- INVOICE AND PAYMENT -->
+
+        <div class="invoice-section">
+
+            <h3>💳 Invoice & Payment</h3>
+
+            {% if invoice %}
+
+                <div class="invoice-details">
+
+                    <p>
+                        <strong>Invoice Number:</strong><br>
+                        {{ invoice.invoice_number }}
+                    </p>
+
+                    <p>
+                        <strong>Invoice Date:</strong><br>
+                        {{ invoice.invoice_date|date:"M. d, Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Total Amount:</strong><br>
+                        Rs. {{ invoice.grand_total|floatformat:2 }}
+                    </p>
+
+                    <p>
+                        <strong>Payment Status:</strong><br>
+                        {{ invoice.status }}
+                    </p>
+
+                    <a href="{% url 'download_invoice' invoice.id %}"
+                    class="invoice-download-btn">
+                        📄 Download Invoice (PDF)
+                    </a>
+
+                    <hr>
+
+                    {% if invoice.status == "Paid" %}
+
+                        <p style="color: #218838; font-weight: bold;">
+                            ✓ Your payment has been verified by MUSSD.
+                        </p>
+
+                        <p>
+                            Your payment is complete. You can proceed
+                            with the next stage of the PT programme.
+                        </p>
+
+                    {% elif payment_submission and payment_submission.status == "Pending" %}
+
+                        <p style="color: #b7791f; font-weight: bold;">
+                            ⏳ Payment Verification Pending
+                        </p>
+
+                        <p>
+                            Your payment details and bank slip have been
+                            submitted successfully. Please wait for MUSSD
+                            to verify your payment.
+                        </p>
+
+                    {% elif payment_submission and payment_submission.status == "Rejected" %}
+
+                        <p style="color: #dc3545; font-weight: bold;">
+                            ✗ Payment Submission Rejected
+                        </p>
+
+                        <p>
+                            Your previous payment submission was rejected.
+                            Please check the comments from MUSSD and
+                            submit your payment details again.
+                        </p>
+
+                        {% if payment_submission.admin_comments %}
+
+                            <p>
+                                <strong>MUSSD Comments:</strong><br>
+                                {{ payment_submission.admin_comments }}
+                            </p>
+
+                        {% endif %}
+
+                        <a href="{% url 'submit_payment_proof' invoice.id %}"
+                        class="invoice-download-btn">
+                            Submit Payment Details Again
+                        </a>
+
+                    {% else %}
+
+                        <p>
+                            Please complete the payment and submit your
+                            payment details with the bank payment slip.
+                        </p>
+
+                        <a href="{% url 'submit_payment_proof' invoice.id %}"
+                        class="invoice-download-btn">
+                            💳 Submit Payment Details
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- PROGRAMME PROGRESS -->
+
+        <hr>
+
+        <h3 class="progress-heading">Programme Progress</h3>
+
+        <div class="progress-tracker">
+
+            {% for stage in stages %}
+
+                <div class="progress-item
+                    {% if stage.completed %}completed
+                    {% elif stage.status == 'Current Stage' %}current
+                    {% endif %}">
+
+                    <div class="progress-icon">
+
+                        {% if stage.completed %}
+                            ✓
+                        {% else %}
+                            {{ stage.number }}
+                        {% endif %}
+
+                    </div>
+
+                    <div class="progress-content">
+
+                        <h4>{{ stage.title }}</h4>
+
+                        <p>{{ stage.description }}</p>
+
+                        {% if stage.title == "Sample Distribution" %}
+
+                            {% if sample_shipment %}
+
+                                <span class="stage-status">
+
+                                    {% if sample_shipment.receipt_confirmed %}
+
+                                        Completed
+
+                                    {% elif sample_shipment.dispatch_status == "preparing" %}
+
+                                        Preparing Sample
+
+                                    {% elif sample_shipment.dispatch_status == "dispatched" %}
+
+                                        Dispatched
+
+                                    {% elif sample_shipment.dispatch_status == "in_transit" %}
+
+                                        In Transit
+
+                                    {% elif sample_shipment.dispatch_status == "delivered" %}
+
+                                        Delivered – Awaiting Confirmation
+
+                                    {% elif sample_shipment.dispatch_status == "collected" %}
+
+                                        Collected – Awaiting Confirmation
+
+                                    {% else %}
+
+                                        Not Yet Prepared
+
+                                    {% endif %}
+
+                                </span>
+
+                                <div class="invoice-details" style="margin-top: 12px;">
+
+                                    <p>
+                                        <strong>Delivery Method:</strong><br>
+                                        {{ sample_shipment.get_delivery_method_display }}
+                                    </p>
+
+                                    <p>
+                                        <strong>Dispatch Status:</strong><br>
+                                        {{ sample_shipment.get_dispatch_status_display }}
+                                    </p>
+
+                                    {% if sample_shipment.dispatch_date %}
+
+                                        <p>
+                                            <strong>Dispatch Date:</strong><br>
+                                            {{ sample_shipment.dispatch_date|date:"M. d, Y" }}
+                                        </p>
+
+                                    {% endif %}
+
+                                    {% if sample_shipment.delivery_method == "courier" %}
+
+                                        {% if sample_shipment.courier_service %}
+                                            <p>
+                                                <strong>Courier Service:</strong><br>
+                                                {{ sample_shipment.courier_service }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.tracking_number %}
+                                            <p>
+                                                <strong>Tracking Number:</strong><br>
+                                                {{ sample_shipment.tracking_number }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.expected_delivery_date %}
+                                            <p>
+                                                <strong>Expected Delivery:</strong><br>
+                                                {{ sample_shipment.expected_delivery_date|date:"M. d, Y" }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.delivery_date %}
+                                            <p>
+                                                <strong>Delivery Date:</strong><br>
+                                                {{ sample_shipment.delivery_date|date:"M. d, Y" }}
+                                            </p>
+                                        {% endif %}
+
+                                    {% elif sample_shipment.delivery_method == "collection" %}
+
+                                        {% if sample_shipment.collection_date %}
+                                            <p>
+                                                <strong>Collection Date:</strong><br>
+                                                {{ sample_shipment.collection_date|date:"M. d, Y" }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.collection_time %}
+                                            <p>
+                                                <strong>Collection Time:</strong><br>
+                                                {{ sample_shipment.collection_time|time:"h:i A" }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.collection_reference %}
+                                            <p>
+                                                <strong>Collection Reference:</strong><br>
+                                                {{ sample_shipment.collection_reference }}
+                                            </p>
+                                        {% endif %}
+
+                                    {% endif %}
+
+                                    <!-- TECHNICAL PROTOCOL BUTTON -->
+
+                                    {% if sample_shipment.dispatch_status == "dispatched" or sample_shipment.dispatch_status == "in_transit" or sample_shipment.dispatch_status == "delivered" or sample_shipment.dispatch_status == "collected" %}
+
+                                        <hr>
+
+                                        <p>
+                                            <strong>Technical Protocol</strong><br>
+                                            View the technical instructions and measurement
+                                            requirements for this proficiency testing programme.
+                                        </p>
+
+                                        <a href="{% url 'view_technical_protocol' programme.id %}"
+                                        class="invoice-download-btn">
+
+                                            View Technical Protocol
+
+                                        </a>
+
+                                    {% endif %}
+
+                                    {% if sample_shipment.receipt_confirmed %}
+
+                                        <hr>
+
+                                        <p style="color: #218838; font-weight: bold;">
+                                            ✓ Sample Receipt Confirmed
+                                        </p>
+
+                                        <p>
+                                            <strong>Confirmation Date:</strong><br>
+                                            {{ sample_shipment.receipt_confirmed_at|date:"M. d, Y - h:i A" }}
+                                        </p>
+
+                                        <p>
+                                            <strong>Sample Condition:</strong><br>
+                                            {{ sample_shipment.get_sample_condition_display }}
+                                        </p>
+
+                                        {% if sample_shipment.damage_description %}
+                                            <p>
+                                                <strong>Damage Description:</strong><br>
+                                                {{ sample_shipment.damage_description }}
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.damage_photo %}
+                                            <p>
+                                                <strong>Damage Photo:</strong><br>
+                                                <a href="{{ sample_shipment.damage_photo.url }}" target="_blank">
+                                                    View Uploaded Photo
+                                                </a>
+                                            </p>
+                                        {% endif %}
+
+                                        {% if sample_shipment.laboratory_comments %}
+                                            <p>
+                                                <strong>Laboratory Comments:</strong><br>
+                                                {{ sample_shipment.laboratory_comments }}
+                                            </p>
+                                        {% endif %}
+
+                                    {% elif sample_shipment.dispatch_status == "delivered" or sample_shipment.dispatch_status == "collected" %}
+
+                                        <hr>
+
+                                        <p>
+                                            Please confirm that your laboratory
+                                            has received the sample.
+                                        </p>
+
+                                        <a href="{% url 'confirm_sample_receipt' programme.id %}"
+                                        class="invoice-download-btn">
+                                            Confirm Sample Receipt
+                                        </a>
+
+                                    {% endif %}
+
+                                </div>
+
+                            {% else %}
+
+                                <span class="stage-status">
+                                    Awaiting MUSSD Dispatch
+                                </span>
+
+                            {% endif %}
+
+                        {% else %}
+
+    <span class="stage-status">
+        {{ stage.status }}
+    </span>
+
+    {% if stage.title == "Results Submission" and stage.status == "Current Stage" %}
+
+        <div style="margin-top: 15px;">
+
+            <p>
+                Your sample receipt has been confirmed.
+                You can now enter and submit your laboratory measurement results.
+            </p>
+
+            <a href="{% url 'submit_pt_results' programme.id %}"
+               class="invoice-download-btn">
+
+                📝 Submit PT Results
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+{% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

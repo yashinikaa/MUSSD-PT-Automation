@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 35px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #234b70;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: #234b70;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+            margin-top: 25px;
+        }
+
+        .detail {
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 190px;
+            color: #444;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e8f7ed;
+            color: #218838;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 20px;
+            background: #234b70;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #183653;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>PT Registration Details</h2>
+
+    <p class="subtitle">
+        Your laboratory's registration information.
+    </p>
+
+    <h3 class="section-title">Programme Information</h3>
+
+    <div class="detail">
+        <strong>Programme:</strong>
+        {{ registration.programme.programme_name }}
+    </div>
+
+    <div class="detail">
+        <strong>Programme Code:</strong>
+        {{ registration.programme.programme_code }}
+    </div>
+
+    <h3 class="section-title">Laboratory Information</h3>
+
+    <div class="detail">
+        <strong>Laboratory Name:</strong>
+        {{ registration.laboratory_name }}
+    </div>
+
+    <div class="detail">
+        <strong>Postal Address:</strong>
+        {{ registration.postal_address|linebreaksbr }}
+    </div>
+
+    <div class="detail">
+        <strong>Laboratory Email:</strong>
+        {{ registration.laboratory_email }}
+    </div>
+
+    <div class="detail">
+        <strong>Telephone:</strong>
+        {{ registration.telephone_number }}
+    </div>
+
+    <div class="detail">
+        <strong>Fax:</strong>
+        {{ registration.fax_number|default:"N/A" }}
+    </div>
+
+    <h3 class="section-title">Contact Person Information</h3>
+
+    <div class="detail">
+        <strong>Contact Person:</strong>
+        {{ registration.contact_person_name }}
+    </div>
+
+    <div class="detail">
+        <strong>Designation:</strong>
+        {{ registration.designation }}
+    </div>
+
+    <div class="detail">
+        <strong>Contact Email:</strong>
+        {{ registration.contact_person_email }}
+    </div>
+
+    <h3 class="section-title">Registration Information</h3>
+
+    <div class="detail">
+        <strong>Registration Date:</strong>
+        {{ registration.registration_date|date:"F d, Y" }}
+    </div>
+
+    <div class="detail">
+        <strong>Registration Status:</strong>
+        <span class="status">{{ registration.status }}</span>
+    </div>
+
+    <a href="{% url 'programme_details' registration.programme.id %}"
+       class="back-btn">
+        Back to Programme
+    </a>
+
+</div>
+
+</body>
+</html>

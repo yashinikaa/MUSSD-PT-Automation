@@ -1,0 +1,841 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice Preview - MUSSD</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #edf2f7;
+            margin: 0;
+            padding: 40px 20px;
+            color: #243247;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .invoice {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(23, 54, 93, 0.10);
+        }
+
+        /* HEADER */
+
+        .top-bar {
+            height: 8px;
+            background: #17365d;
+        }
+
+        .invoice-content {
+            padding: 45px;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        .department {
+            max-width: 650px;
+        }
+
+        .department h1 {
+            font-size: 32px;
+            color: #17365d;
+            margin: 0 0 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .department p {
+            margin: 5px 0;
+            color: #66758a;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .department .department-name {
+            color: #263b56;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .invoice-title {
+            text-align: right;
+            min-width: 200px;
+        }
+
+        .invoice-title h2 {
+            margin: 0;
+            font-size: 34px;
+            color: #17365d;
+            letter-spacing: 2px;
+        }
+
+        .invoice-title p {
+            margin: 8px 0;
+            color: #7b8798;
+            font-size: 14px;
+        }
+
+        .preview-badge {
+            display: inline-block;
+            margin-top: 12px;
+            background: #fff4d6;
+            color: #926500;
+            border: 1px solid #f1dfaa;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+        }
+
+        /* SECTIONS */
+
+        .section {
+            margin-top: 35px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            background: #17365d;
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .section-heading h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #17365d;
+            font-weight: 700;
+        }
+
+        /* DETAILS CARDS */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .detail-box {
+            background: #f8fafc;
+            border: 1px solid #e7edf3;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .detail-box p {
+            margin: 0 0 17px;
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: #4b5c70;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-box strong {
+            color: #17365d;
+            font-weight: 600;
+        }
+
+        .detail-box h4 {
+            margin: 0 0 17px;
+            color: #17365d;
+            font-size: 15px;
+        }
+
+        .authorized-box {
+            margin-top: 18px;
+            background: #f8fafc;
+            border: 1px solid #e7edf3;
+            padding: 22px;
+            border-radius: 10px;
+        }
+
+        .authorized-box h4 {
+            margin: 0 0 16px;
+            color: #17365d;
+        }
+
+        .authorized-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .authorized-grid p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #4b5c70;
+            line-height: 1.7;
+        }
+
+        /* SERVICES */
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .service-box {
+            padding: 18px;
+            border: 1px solid #e5eaf0;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .service-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #42536a;
+            margin-bottom: 12px;
+        }
+
+        .service-status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .yes {
+            background: #e5f5ec;
+            color: #16804b;
+        }
+
+        .no {
+            background: #f0f2f5;
+            color: #687586;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid #e3e9f0;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        thead {
+            background: #17365d;
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e9edf2;
+            font-size: 13px;
+            color: #43546a;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fee-description {
+            font-weight: 600;
+            color: #263b56;
+        }
+
+        .amount {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* TOTALS */
+
+        .totals-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .totals {
+            width: 390px;
+            max-width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e5eaf0;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 13px 5px;
+            font-size: 14px;
+            color: #526276;
+            border-bottom: 1px solid #e5eaf0;
+        }
+
+        .total-row strong {
+            color: #243b56;
+            white-space: nowrap;
+        }
+
+        .grand-total {
+            background: #17365d;
+            color: white;
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .grand-total strong {
+            color: white;
+            font-size: 19px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 40px;
+            padding: 25px 10px 5px;
+            border-top: 1px solid #e5eaf0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 6px 0;
+            color: #8491a2;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .footer .thank-you {
+            color: #17365d;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* BUTTONS */
+
+        .button-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border-radius: 8px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s ease;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: #eef1f5;
+            color: #43546a;
+        }
+
+        .back-btn:hover {
+            background: #e1e7ee;
+        }
+
+        .generate-btn {
+            background: #198754;
+            color: white;
+        }
+
+        .generate-btn:hover {
+            background: #146c43;
+            transform: translateY(-1px);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .invoice-content {
+                padding: 25px 18px;
+            }
+
+            .invoice-header {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .invoice-title {
+                text-align: left;
+            }
+
+            .invoice-title h2 {
+                font-size: 28px;
+            }
+
+            .department h1 {
+                font-size: 27px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-list {
+                grid-template-columns: 1fr;
+            }
+
+            .authorized-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .totals-container {
+                justify-content: stretch;
+            }
+
+            .totals {
+                width: 100%;
+            }
+
+            .button-container {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .button-container form {
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="invoice">
+
+        <div class="top-bar"></div>
+
+        <div class="invoice-content">
+
+            <!-- HEADER -->
+
+            <div class="invoice-header">
+
+                <div class="department">
+
+                    <h1>MUSSD</h1>
+
+                    <p class="department-name">
+                        Department of Measurement Units, Standards and Services
+                    </p>
+
+                    <p>Sri Lanka</p>
+
+                    <p>Official Proficiency Testing Services</p>
+
+                </div>
+
+                <div class="invoice-title">
+
+                    <h2>INVOICE</h2>
+
+                    <p>Proficiency Testing Programme</p>
+
+                    <span class="preview-badge">
+                        INVOICE PREVIEW
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- LABORATORY DETAILS -->
+
+            <div class="section">
+
+                <div class="section-heading">
+                    <div class="section-number">01</div>
+                    <h3>Laboratory Details</h3>
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+
+                        <p>
+                            <strong>Laboratory Name</strong><br>
+                            {{ registration.laboratory_name|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Laboratory Email</strong><br>
+                            {{ registration.laboratory_email|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Telephone Number</strong><br>
+                            {{ registration.telephone_number|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Fax Number</strong><br>
+                            {{ registration.fax_number|default:"N/A" }}
+                        </p>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <p>
+                            <strong>Contact Person</strong><br>
+                            {{ registration.contact_person_name|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Designation</strong><br>
+                            {{ registration.designation|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Contact Person Email</strong><br>
+                            {{ registration.contact_person_email|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Postal Address</strong><br>
+                            {{ registration.postal_address|default:"N/A"|linebreaksbr }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PT PROGRAMME DETAILS -->
+
+            <div class="section">
+
+                <div class="section-heading">
+                    <div class="section-number">02</div>
+                    <h3>PT Programme Details</h3>
+                </div>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+
+                        <p>
+                            <strong>Programme Name</strong><br>
+                            {{ registration.programme.programme_name|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Programme Code</strong><br>
+                            {{ registration.programme.programme_code|default:"N/A" }}
+                        </p>
+
+                        <p>
+                            <strong>Organizer</strong><br>
+                            {{ registration.programme.organizer|default:"N/A" }}
+                        </p>
+
+                    </div>
+
+                    <div class="detail-box">
+
+                        <p>
+                            <strong>Description</strong><br>
+                            {{ registration.programme.description|default:"N/A"|linebreaksbr }}
+                        </p>
+
+                        <p>
+                            <strong>Sample</strong><br>
+                            {{ registration.programme.sample|default:"N/A" }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADDITIONAL SERVICES -->
+
+            <div class="section">
+
+                <div class="section-heading">
+                    <div class="section-number">03</div>
+                    <h3>Additional Services</h3>
+                </div>
+
+                <div class="service-list">
+
+                    <div class="service-box">
+
+                        <div class="service-name">Outdoor PT</div>
+
+                        {% if registration.requires_outdoor_pt %}
+                            <span class="service-status yes">✓ Selected</span>
+                        {% else %}
+                            <span class="service-status no">Not Selected</span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="service-box">
+
+                        <div class="service-name">Transport</div>
+
+                        {% if registration.requires_transport %}
+                            <span class="service-status yes">✓ Selected</span>
+                        {% else %}
+                            <span class="service-status no">Not Selected</span>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="service-box">
+
+                        <div class="service-name">Subsistence for Officers</div>
+
+                        {% if registration.requires_officer_subsistence %}
+                            <span class="service-status yes">✓ Selected</span>
+                        {% else %}
+                            <span class="service-status no">Not Selected</span>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FEE BREAKDOWN -->
+
+            <div class="section">
+
+                <div class="section-heading">
+                    <div class="section-number">04</div>
+                    <h3>Fee Breakdown</h3>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Fee Description</th>
+                                <th>Quantity</th>
+                                <th class="amount">Unit Fee (LKR)</th>
+                                <th class="amount">Total (LKR)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in fee_items %}
+
+                            <tr>
+
+                                <td>{{ forloop.counter }}</td>
+
+                                <td class="fee-description">
+                                    {{ item.description }}
+                                </td>
+
+                                <td>{{ item.quantity|floatformat:2 }}</td>
+
+                                <td class="amount">
+                                    {{ item.unit_price|floatformat:2 }}
+                                </td>
+
+                                <td class="amount fee-description">
+                                    {{ item.total|floatformat:2 }}
+                                </td>
+
+                            </tr>
+
+                            {% empty %}
+
+                            <tr>
+                                <td colspan="5" style="text-align:center;padding:25px;">
+                                    No applicable fee items found.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- TOTALS -->
+
+                <div class="totals-container">
+
+                    <div class="totals">
+
+                        <div class="total-row">
+
+                            <span>Subtotal</span>
+
+                            <strong>
+                                LKR {{ subtotal|floatformat:2 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="total-row">
+
+                            <span>VAT ({{ configuration.vat_percentage }}%)</span>
+
+                            <strong>
+                                LKR {{ vat_amount|floatformat:2 }}
+                            </strong>
+
+                        </div>
+
+                        <div class="total-row grand-total">
+
+                            <span>Grand Total</span>
+
+                            <strong>
+                                LKR {{ grand_total|floatformat:2 }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER -->
+
+            <div class="footer">
+
+                <p class="thank-you">
+                    Thank you for participating in our Proficiency Testing Programme.
+                </p>
+
+                <p>
+                    Department of Measurement Units, Standards and Services
+                </p>
+
+                <p>
+                    This is an invoice preview. The invoice has not yet been generated.
+                </p>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-container">
+
+                <a href="javascript:history.back()" class="btn back-btn">
+                    ← Go Back
+                </a>
+
+                <form method="POST" action="{% url 'generate_invoice' registration.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn generate-btn">
+                        Generate Invoice →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confirm Sample Receipt</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #17365d;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .shipment-info {
+            background: #f4f6f9;
+            padding: 18px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .shipment-info p {
+            margin: 8px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: #17365d;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .submit-button:hover {
+            background: #244b78;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 15px;
+            color: #17365d;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: #dc3545;
+            font-size: 13px;
+        }
+
+        .help-text {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Confirm Sample Receipt</h1>
+
+    <p class="subtitle">
+        Please confirm that your laboratory has received the
+        proficiency testing sample.
+    </p>
+
+    <div class="shipment-info">
+
+        <p>
+            <strong>Programme:</strong>
+            {{ programme.programme_name }}
+        </p>
+
+        <p>
+            <strong>Delivery Method:</strong>
+            {{ shipment.get_delivery_method_display }}
+        </p>
+
+        <p>
+            <strong>Dispatch Status:</strong>
+            {{ shipment.get_dispatch_status_display }}
+        </p>
+
+        {% if shipment.delivery_date %}
+        <p>
+            <strong>Delivery Date:</strong>
+            {{ shipment.delivery_date }}
+        </p>
+        {% endif %}
+
+        {% if shipment.tracking_number %}
+        <p>
+            <strong>Tracking Number:</strong>
+            {{ shipment.tracking_number }}
+        </p>
+        {% endif %}
+
+        {% if shipment.collection_date %}
+        <p>
+            <strong>Collection Date:</strong>
+            {{ shipment.collection_date }}
+        </p>
+        {% endif %}
+
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <p class="help-text">{{ field.help_text }}</p>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="errorlist">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="submit-button">
+            Submit Receipt Confirmation
+        </button>
+
+    </form>
+
+    <a href="{% url 'programme_details' programme.id %}"
+       class="back-button">
+        Back to Programme
+    </a>
+
+</div>
+
+</body>
+</html>
